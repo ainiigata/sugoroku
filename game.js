@@ -50,7 +50,7 @@ function notice(t){const e=$('#notice');clearTimeout(timer);e.textContent=t;e.hi
 // A single valuation for the live strip, the detailed table and final settlement.
 function standings(){
  const a=ordered(G).map(p=>({p,value:worth(G,p)}));
- const focus=G.phase==='auction'?G.players[G.auction.bids.length]:P();
+ const focus=G.phase==='auction'?G.players[G.auction.bids.length]:G.phase==='rally'?(G.players[G.rally.picks.length]||P()):P();
  return a.map(({p,value})=>({p,value,rank:a.findIndex(r=>r.value===value)+1,
   gap:a[0].value-value,me:p===focus,tied:a.filter(r=>r.value===value).length>1}));
 }
@@ -173,7 +173,7 @@ function drawMap(animate=false){
  }).join('');
  const lanes=roadNames.map((t,i)=>`<button data-a="lane:${i}" aria-pressed="${i===lane}" class="${i===lane?'selected':''}">${i===lane?'<span>✓</span>':''}${t}</button>`).join('');
  map.innerHTML=`<div class="scene${animate&&!speed()?' flyIn':''}" style="background-image:url('${url('world'+d)}')"></div>${dust(kind)}
- <div class="where">${button('route',svg('pin')+'<b>'+DISTRICTS[d]+'</b>','sign')}${button('route',mapGlyph+(d===MOON?'旅の地図':'行き先を選ぶ'),'atlasBtn')}</div>
+ <div class="where">${button('route',svg('pin')+'<b>'+DISTRICTS[d]+'</b>','sign')}${bonusButton()}${button('route',mapGlyph+(d===MOON?'旅の地図':'行き先を選ぶ'),'atlasBtn')}</div>
  <div class="track${animate&&!speed()?' arrive':''}">
  <svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${path}" class="edge"/><path d="${path}" class="lane"/><path d="${path}" class="line"/></svg>
  ${html}<div class="driver" style="${loc(face,pts)}">${car(P())}</div></div>
@@ -279,7 +279,9 @@ function confirmJob(i){
  const p=P(),first=p.job<0,j=JOBS[i],newPay=jobBase(G,p,i);
  if(lobby())return settings();
  if(!BASE_JOBS[i]||lineOf(p.job)===i)return;
- if(first){if(staff(G,p,i)){G.phase='board';save();render();notice(j.name+'に就職！ さっそくまわそう');sound('win')}return}
+ if(first){if(staff(G,p,i)){G.phase='board';save();render();sound('win');
+   if(bonusPending){const k=bonusPending;bonusPending='';bonusMode(k)}
+   else notice(j.name+'に就職！ ガチャも選べるよ')}return}
  panel('転職する？',`<h3>${j.name}</h3><p>${j.note}</p>${row('今の年収',yen(jobBase(G,p,p.job)))}${row('転職後の年収',yen(newPay))}${row('引っ越し・研修費',colored(-35))}${note('変動給は別に計算します。今までの昇給と上級職は引き継げません。')}`,'hire',go('takejob:'+i,'35万円で転職する',p.cash<35),'jobs')
 }
 function book(id){
@@ -362,13 +364,14 @@ function eventCard(){
  ${c.choices?c.choices.map((o,i)=>option(o,i)).join(''):`<div class="bigNum">${colored(c.amount)}</div>`}`,'event',c.choices?'':go('option:0','給料と収支をみる'),'',c.title+'。'+c.text+(c.choices?c.choices.map(o=>o.label+'。'+o.detail).join('。'):diff(c.amount)))
 }
 function receipt(){
- const p=P(),r=G.receipt,x=r.pay,who=G.players[G.turn+1],next=who?nameOf(who)+' にわたす':([Math.ceil(G.years/2),G.years===12?9:0].includes(G.year)?'ひみつの入札へ':'年末のニュースを見る');
- panel('給料日！　'+G.year+'年目',`<div class="payTop">${car(p)}<div><b>${nameOf(p)}の手持ち</b><h3>${yen(r.after)}</h3><div>今回 ${colored(r.after-r.before)}</div></div></div>
+ const p=P(),r=G.receipt,b=thisBonus(G),x=r.pay,who=G.players[G.turn+1],next=who?nameOf(who)+' にわたす':([Math.ceil(G.years/2),G.years===12?9:0].includes(G.year)?'ひみつの入札へ':'年末のニュースを見る');
+ panel('給料日！　'+G.year+'年目',`<div class="payTop">${car(p)}<div><b>${nameOf(p)}の手持ち</b><h3>${yen(r.after)}</h3><div>今回 ${colored(r.after-r.before+(b?.kind==='safe'?b.amount:0))}</div></div></div>
  ${r.promotion?`<div class="promoted">${svg('rise')}<div>${JOBS[p.job].name}に${r.promotion.transfer?'転職':'昇格'}！<small>今年から年収 ${diff(r.promotion.raise)}</small></div></div>`:''}
- ${r.world!=null?note(DISTRICTS[r.world]+' ・ '+roadNames[stopOf().lane]+' ・ 累計'+p.pos+'マス'):''}<div class="receipt">${r.promotion?'':row((r.random?(r.won?'成功！':'残念！'):'')+(r.reason||r.title),colored(r.amount))}${r.all?note('家族全員に同じ金額が反映されたよ。'):''}
+ ${r.world!=null?note(DISTRICTS[r.world]+' ・ '+roadNames[stopOf().lane]+' ・ 累計'+p.pos+'マス'):''}<div class="receipt">${b?.kind==='safe'?row(bonusNames.safe,colored(b.amount)):''}${r.promotion?'':row((r.random?(r.won?'成功！':'残念！'):'')+(r.reason||r.title),colored(r.amount))}${r.all?note('家族全員に同じ金額が反映されたよ。'):''}
  ${row(JOBS[p.job].name+'の給料',colored(x.base))}${x.change?row(lineOf(p.job)===CAREERS+1?'成功報酬':lineOf(p.job)===CAREERS+3?'活躍ボーナス':'業績による増減',colored(x.change)):''}${row('税・社会保険',colored(-x.deduction))+row('給与の手取り',yen(x.take),'total')+row('生活費',colored(-r.life))}
  ${r.dividend?row('株の配当',colored(r.dividend)):''}
  ${r.rents.map(h=>row(h.name+(h.vacant?'（空室）':''),colored(h.net))+note(`家賃${h.rent} − 管理${h.care} − 利息${h.interest} − 元金${h.principal}（万円）`)).join('')}</div>
+ ${b&&b.kind!=='safe'?note('ルーレット前の'+bonusNames[b.kind]+'（'+diff(b.amount)+'）は手持ちに反映済み。今回の増減には含まれません。'):''}
  ${r.after<0?note('年末の赤字には６％の利息がつくよ。次の番で株や物件を売ることもできるよ。'):''}`,'receipt',go('next',next),'',p.name+'の給料日。手取りは'+yen(x.take)+'。手持ちは'+yen(r.after)+'。')
 }
 function auction(){
@@ -387,13 +390,13 @@ function hammer(){
 }
 function bulletin(){
  const s=G.season,final=G.year===G.years;
- panel(G.year+'年目のニュース',`<div class="introLine">${icon(3)}<h3>${s.headline}</h3></div>
+ panel(G.year+'年目のニュース',`${rallyOffer()}<div class="introLine">${icon(3)}<h3>${s.headline}</h3></div>
  <div class="box">${COMPANIES.map((c,i)=>row(c.name,price(G,i)+'万　'+rateTag(G.last[i]))).join('')}</div>
  <details><summary>不動産の値動き</summary>${HOMES.map((h,i)=>row(h.name,fmt(housePrice(G,i))+'万　'+rateTag(s.housing[i]))).join('')}</details>
  ${final?'':note('来年の生活費 '+yen(G.cost)+' ／ 新しいローンの金利 '+G.interest+'％')}
  ${!final?postcard(stopOf(G.players[0],G.year+1).world,'次の目的地 ・ '+nameOf(G.players[0])):''}<h3>今の順位</h3>
  ${ordered(G).map((q,i)=>row(nameOf(q),yen(worth(G,q))+'　'+colored(s.changes[q.id]))).join('')}
- ${note('右は相場変動と赤字利息による増減。'+(final?'ここで全員の株と不動産を売り、ローンを返すよ。':''))}`,'market',go('year',final?'最後の精算・結果発表':(G.year+1)+'年目　'+DISTRICTS[stopOf(G.players[0],G.year+1).world]+'へ出発！'),'',s.headline)
+ ${note('右は相場変動と赤字利息による増減。'+(final?'ここで全員の株と不動産を売り、ローンを返すよ。':''))}`,'market',go('year',rallyDue(G)?'レースをスキップして'+(final?'精算へ':'来年へ'):final?'最後の精算・結果発表':(G.year+1)+'年目　'+DISTRICTS[stopOf(G.players[0],G.year+1).world]+'へ出発！'),'',s.headline)
 }
 function finish(){
  const rank=ordered(G),best=rank[0].cash,w=rank.filter(p=>p.cash===best);
@@ -409,6 +412,8 @@ function breakdown(){
 function help(){
  panel('遊び方',`<h3>最後の現金で勝負！</h3><p>１人300万円から出発。１台のスマホを回し、全員が１回ずつ動くと１年が終わるよ。家族でいちばんお金を残せるのは誰かな？</p>
  <h3>１　就職とお金の作戦</h3><p>最初の番で仕事を選ぼう。次の年からは35万円で転職もできるよ。まわす前なら毎年、株や不動産を売買できるよ。</p>
+ <h3>年１回のガチャ広場</h3><p>ルーレットを回す前に、ガチャ・宝箱・スロット・サイコロのどれか１つで遊べます。遊ばずに進むと確実に30万円。どれも平均は同じです。最終年は賞金も損失も２倍！ お金が減る遊びは、手持ちで払えるときだけ選べます。ゲーム内のお金のみで、課金や換金はありません。</p>
+ <h3>みんなでマネーポート杯</h3><p>２年目と最後の年のニュースで参加できます。４台のうち勝ちそうな車を１人１台予想。正解者はみんな180万円、最後の年は360万円を受け取れます。</p>
  <h3>２　出た数だけ進もう</h3><div class="key"><b>＋ 収入</b><b>− 支出</b><b>チャンス</b><b>みんな</b><b>上級職　ステップアップ</b></div>
  <p>マスを押して内容をチェック。金色は２択。紫は家族のイベントで「全員に反映」とあればみんなのお金が動くよ。数字はルーレットの出目と同じだよ。</p><h3>１年ごとに新しい土地へ</h3><p>１人ずつ別の旅に出発！ 「行き先を選ぶ」で未訪問の場所に移動できるよ。最終年はみんなで月面都市へ。</p>
  <p>コースも選んでみよう。「こつこつ」は小さな取引、「大勝負」は大もうけも大損もあるよ。回す前なら何度でも切り替えられるよ。</p>
@@ -420,13 +425,13 @@ function help(){
 }
 function menu(){
  panel('メニュー',`${[['sound','効果音'],['fast','演出を短く'],['speech','イベント読み上げ']].map(([k,t])=>button('toggle:'+k,`<span>${t}</span><b>${pref[k]?'オン':'オフ'}</b>`,'soft row')).join('')}
- ${button('help','遊び方と計算ルール','soft')+button('route','旅の地図','soft')+button('setup',lobby()?'人数・名前を設定':'新しいゲームを始める','soft')}
+ ${button('bonusHub',thisBonus(G)?'今年のボーナス結果':'ガチャ広場','soft')+button('help','遊び方と計算ルール','soft')+button('route','旅の地図','soft')+button('setup',lobby()?'人数・名前を設定':'新しいゲームを始める','soft')}
  ${note(silentSave?'このブラウザでは保存できません。':'同じ端末のこのブラウザに自動保存します。')}`,'menu',go('close','もどる'))
 }
 function resume(){
  if(G.phase==='handoff')G.phase=P().job<0?'choose':'board';
  save();render();
- ({choose:jobs,event:eventCard,receipt,auction,hammer,market:bulletin,finish})[G.phase]?.();
+ ({choose:jobs,event:eventCard,receipt,auction,hammer,market:bulletin,finish,bonus:bonusResult,rally:rallyPanel})[G.phase]?.();
  if(G.phase==='board'&&pref.speech)say(P().name+'の番。'+G.year+'年目だよ。');
 }
 async function spin(){
@@ -435,6 +440,7 @@ async function spin(){
  if(G.phase!=='board'||P().job<0)return;
  busy=true;$('#game').inert=true;
  const g=G,p=P(),face=1+rnd(6),msec=speed()?240:1260;
+ if(!thisBonus(g))bonusPlay(g,'safe');
  g.roll=face;g.phase='rolling';save();
  try{
   const disc=$('.disc');
@@ -464,11 +470,13 @@ function act(command){
  if(['start','hire','spin','special','option','next','year','reveal','bid','market','deal','house'].includes(action))lock=Date.now()+260;
  if(action!=='say')say('');
  if(!['sound','toggle','say'].includes(action))sound('tap');
+ if(action.startsWith('bonus'))return bonusAct(command);
+ if(action.startsWith('rally'))return rallyAct(command);
  switch(action){
  case 'setup':settings();break;
  case 'count':draft.count=clip(draft.count+i,1,8);settings(false);break;
  case 'years':draft.years=i;settings(false);break;
- case 'start':if(view==='setup'){const seen=lobby()?G:null;G=setupGame(draft.names.slice(0,draft.count).map((n,i)=>n.trim()||defaults[i]),draft.years,true);if(seen){G.voyage=seen.voyage;G.players[0].itinerary=seen.players[0].itinerary;}resume();sound('next')}break;
+ case 'start':if(view==='setup'){bonusPending=draft.pending||'';const seen=lobby()?G:null;G=setupGame(draft.names.slice(0,draft.count).map((n,i)=>n.trim()||defaults[i]),draft.years,true);if(seen){G.voyage=seen.voyage;G.players[0].itinerary=seen.players[0].itinerary;}resume();sound('next')}break;
  case 'spin':spin();break;
  case 'close':resume();break;
  case 'help':help();break;

@@ -1,0 +1,72 @@
+/* マネーポート杯 */
+.cup0{--team:#d63427;--wash:#ffd4c6}
+.cup1{--team:#0866c8;--wash:#bedfff}
+.cup2{--team:#975000;--wash:#ffe381}
+.cup3{--team:#008263;--wash:#99f1c9}
+.cupAuto{width:100%;height:100%;object-fit:contain;transform:scaleX(-1);filter:drop-shadow(0 3px 2px #11224440)}
+.cupNo{display:grid;place-items:center;background:var(--team);font:italic 1000 16px/1 system-ui;width:1.68em;height:1.68em;color:white;border-radius:50%;box-shadow:inset 0 0 0 2px white,0 2px 3px #14283928}
+[data-view=rally] .body{gap:10px}
+.cupOdds,.cupWin,.cupSummary{background:linear-gradient(113deg,#043966,#006e97);border-radius:15px;color:white;line-height:1.55;font-size:14px;padding:8px 12px}
+.cupOdds{position:relative;text-align:center;overflow:hidden}
+.cupOdds:after,.cupTrack:after{content:"";position:absolute;inset:0 0 0 auto;width:14px;background:conic-gradient(white 25%,#172d46 0 50%,white 0 75%,#172d46 0) 0 0/14px 14px}
+.cupOdds:after{opacity:.75}
+.cupOdds b,.cupWin b{display:block;color:#ffe774;font-size:clamp(17px,4.6vw,21px);font-weight:950}
+.cupQuestion,.cupWin,.cupSummary{display:flex;align-items:center;gap:10px;overflow-wrap:anywhere}
+.cupWin .cupAuto,.cupSummary .cupAuto{width:61px;height:61px}
+.cupSummary .cupAuto{width:48px;height:48px}
+.cupSummary b{color:#ffe474;font-size:16px}
+.cupQuestion{justify-content:space-between}
+.cupQuestion span{flex:none;color:var(--muted);font-size:14px}
+.cupGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-bottom:4px}
+.cupChoice{position:relative;display:grid;justify-items:center;border:2px solid var(--team);border-radius:18px;background:radial-gradient(ellipse at top,#fff 14%,var(--wash) 90%);box-shadow:0 3px var(--team);padding:4px 0 0;font-size:17px;overflow:hidden}
+.cupChoice .cupNo{position:absolute;top:5px;left:5px;z-index:1}
+.cupChoice b{background:var(--team);color:white;padding:4px;width:100%;font-weight:950}
+.cupChoice .cupAuto{height:clamp(60px,min(14dvh,26vw),104px);width:74%;margin:0 0 4px 9%}
+.cupPrevious{font-size:14px;text-align:center;color:var(--muted);overflow-wrap:anywhere}
+.cupUndo{font-size:15px;padding:8px 12px;min-height:44px;background:#e3f3fa;color:#035888;border-radius:14px;white-space:nowrap;margin:auto;box-shadow:0 2px #91bfce}
+.cupVotes{display:grid;gap:4px}
+.cupVotes>div{display:flex;align-items:center;gap:7px;background:#fff;padding:4px 8px;font-size:15px;border-radius:10px;border:1px solid #ebe0c4;line-height:1.25}
+.cupVotes span{flex:1;overflow-wrap:anywhere}
+.cupVotes .cupNo{font-size:13px}
+.cupVotes b{font-size:14px}
+.cupVotes strong,.cupVotes small{min-width:4.5em;text-align:right}
+.cupVotes small{color:var(--muted)}
+.cupTrack{--carSize:clamp(35px,min(8.2dvh,14vw),59px);overflow:hidden;position:relative;background:linear-gradient(110deg,#344a61,#152d49);border-radius:16px;padding:7px 0;border-block:5px solid #0e9688}
+.cupTrack:after{right:10%;left:auto;transform:translateX(50%)}
+.cupLane{position:relative;padding-left:36px;height:calc(var(--carSize) + 2px);background:linear-gradient(90deg,var(--team) 0,#ffffff08 24%,#11193011)}
+.cupLane+.cupLane:before{position:absolute;content:"";inset:0 0 auto;height:2px;background:repeating-linear-gradient(90deg,#f7fdff7a 0 14px,transparent 14px 23px)}
+.cupLane .cupNo{position:absolute;top:50%;left:4px;transform:translateY(-50%)}
+.cupRoad{position:absolute;left:36px;top:0;width:calc(90% - 36px - var(--carSize));height:100%;z-index:1}
+.cupRide{width:100%;height:100%;transform:translateX(var(--end));animation:cupRun 3s linear .52s both}
+.cupRide .cupAuto{width:var(--carSize);animation:cupEngine .14s ease-in-out infinite alternate}
+.cupRide.pos0{--a:14%;--b:41%;--c:56%;--d:76%;--end:calc(100% + 13px)}
+.cupRide.pos1{--a:26%;--b:36%;--c:66%;--d:84%;--end:91%}
+.cupRide.pos2{--a:17%;--b:49%;--c:61%;--d:70%;--end:80%}
+.cupRide.pos3{--a:22%;--b:31%;--c:51%;--d:61%;--end:69%}
+.cupTrack.stopped .cupRide,.cupTrack.stopped .cupAuto{animation:none}
+.cupTrack.stopped .pos0 .cupAuto{filter:drop-shadow(0 0 5px #ffe500)}
+.cupSignal{display:flex;justify-content:center;align-items:center;gap:9px;color:#00477a;font-size:18px;font-weight:950}
+.cupSignal i{width:17px;height:17px;border-radius:50%;box-shadow:inset 0 -3px #071d342b,0 0 0 3px #143150;background:#42eb87;animation:cupLights .52s steps(1,end)}
+.cupSignal i:last-child{margin-right:5px}
+@keyframes cupRun{0%{transform:translateX(0)}20%{transform:translateX(var(--a))}40%{transform:translateX(var(--b))}60%{transform:translateX(var(--c))}80%{transform:translateX(var(--d))}100%{transform:translateX(var(--end))}}
+@keyframes cupEngine{from{translate:0 0}to{translate:0 -2px}}
+@keyframes cupLights{0%{background:#ff5135}50%{background:#ffcf25}}
+@media(max-height:660px){
+ [data-view=rally] .body{gap:7px}
+ .cupChoice .cupAuto{height:clamp(44px,11dvh,74px)}
+ .cupOdds{font-size:13px;padding-block:4px}
+ .cupQuestion h3{font-size:16px}
+ .cupPrevious{display:none}
+}
+@media(orientation:landscape) and (max-height:490px){
+ .cupGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .cupSignal{display:none}
+ .cupTrack{--carSize:clamp(25px,8.5dvh,39px)}
+ .cupChoice b{font-size:14px}
+ .cupChoice .cupNo{font-size:12px}
+}
+@media(prefers-reduced-motion: reduce){.cupRide,.cupRide .cupAuto,.cupSignal i{animation:none}}
+.cupTrack.sprint .pos0{--a:22%;--b:35%;--c:67%;--d:80%}
+.cupTrack.sprint .pos1{--a:12%;--b:42%;--c:58%;--d:78%}
+.cupTrack.sprint .pos2{--a:26%;--b:40%;--c:64%;--d:73%}
+.cupTrack.sprint .pos3{--a:21%;--b:45%;--c:53%;--d:59%}

@@ -1,0 +1,131 @@
+/* Bonus booth and prize displays */
+.where{gap:5px}
+.where .bonusGate{position:relative;min-width:0;padding:3px 14px 3px 6px;color:white;line-height:1.08;font-size:clamp(16px,3.85cqw,22px);letter-spacing:-.04em;background:linear-gradient(#ff6182 0,#e92365 55%,#b70850);border-color:#ffe899;text-shadow:0 2px 1px #961041;box-shadow:inset 0 2px #fff6,0 3px #851541,0 5px 9px #12285880}
+.bonusGate .toyArt{width:clamp(40px,min(9cqw,12cqh),63px);height:auto;margin:-5px -2px -6px -4px;filter:drop-shadow(0 2px 1px #651A45aa);rotate:-6deg}
+.bonusGate small{display:block;font-size:.6em;letter-spacing:.02em;color:#fff3ae;font-weight:900}
+.where .bonusGate.used{background:linear-gradient(#237995,#08426c);text-shadow:none;letter-spacing:-.06em;font-size:clamp(13px,3.2cqw,18px);padding-inline:9px}
+.bonusGate.used .toyArt{width:1.7em;margin:0 -2px}
+.bonusGate:not(.used):after,.bigWin:before{content:'✦';position:absolute;right:-.3em;top:-.3em;color:#fff1a0;text-shadow:0 0 4px #ff9811;font-size:1.1em;animation:toyTwinkle 1.2s 2 both;pointer-events:none}
+@keyframes toyTwinkle{0%,100%{scale:.6;rotate:0deg}50%{scale:1.2;rotate:30deg}}
+@container (max-width:480px){
+ .where .sign,.where .atlasBtn{padding-inline:7px;font-size:clamp(13px,3.6cqw,16px);gap:3px}
+ .where .bonusGate{padding:3px 8px 3px 5px;gap:3px;font-size:clamp(14px,4.2cqw,18px)}
+ .where .bonusGate.used{font-size:clamp(12px,3.25cqw,15px)}
+ .bonusGate .toyArt{width:clamp(32px,10.5cqw,44px)}
+}
+@container (max-width:369px){
+ .where svg:not(.toyArt){display:none}
+ .where .sign,.where .atlasBtn{font-size:clamp(12px,3.95cqw,14px);padding-inline:6px;letter-spacing:-.065em}
+ .where .bonusGate{padding-inline:4px 7px}
+ .where .bonusGate.used{padding-inline:4px}
+ .where .bonusGate.used .toyArt{display:none}
+}
+@container (max-height:310px){
+ .where .bonusGate{font-size:14px;padding-block:1px}
+ .bonusGate .toyArt{width:33px}
+ .where .bonusGate:not(.used) small{display:none}
+}
+@media(min-width:800px) and (max-width:960px) and (min-aspect-ratio:11/10){
+ #map .laneSwitch{left:2%;transform:none}
+}
+dialog[data-view^="bonus"]{background:#fff9ef}
+dialog[data-view^="bonus"] header{color:#fff;background:linear-gradient(125deg,#463078,#6936a7 60%,#982997);border-bottom:3px solid #ffc53c;padding:8px 14px;min-height:54px}
+dialog[data-view^="bonus"] h2{display:flex;align-items:center;gap:7px;font-size:clamp(19px,5vw,24px)}
+dialog[data-view^="bonus"] h2:before{content:"✦";color:#ffe57d}
+dialog[data-view^="bonus"] .body{gap:12px;padding:14px 16px}
+.bonusIntro,.bonusSkip,.bonusLearn{line-height:1.5}
+.bonusIntro b{font-size:clamp(16px,4.5vw,20px)}
+.bonusIntro p,.bonusSkip p,.bonusLearn p,.bonusTip{font-size:13px;color:#505e76;font-weight:700}
+.bonusGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.bonusTile{display:flex;flex-direction:column;align-items:center;gap:3px;background:white;border-radius:18px;border:1px solid #e1cfa7;box-shadow:0 3px 0 #dcc191,0 4px 9px #63341515;overflow:hidden;padding:0 0 8px}
+.bonusTile b{font-size:clamp(15px,4.25vw,19px);letter-spacing:-.04em}
+.bonusTile small{color:#704178;font-size:clamp(12px,3.3vw,16px);font-weight:900}
+.t-gacha{--rim:#8d1557;--shine:#ff7983}
+.t-slot{--rim:#322591;--shine:#bb83ff}
+.t-chest{--rim:#913610;--shine:#ffbf3b}
+.t-dice{--rim:#005478;--shine:#38cabb}
+.t-safe{--rim:#87430b;--shine:#ffdc52}
+.toyCover,.bonusStage{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 45%,var(--shine),var(--rim));color:#fff}
+.toyCover:before,.bonusStage:after{position:absolute;inset:-100%;content:'';pointer-events:none;background:repeating-conic-gradient(from 5deg at 50% 50%,#fff2 0deg 10deg,transparent 10deg 22.5deg);z-index:-1}
+.toyCover{width:100%;height:clamp(91px,15dvh,140px);margin-bottom:3px;padding-bottom:18px}
+.toyCover .toyArt{width:auto;height:100%;filter:drop-shadow(0 3px 3px #31144280);rotate:-5deg}
+.toyCover span{position:absolute;bottom:5px;background:#1d1439c9;border:1px solid #ffffff66;padding:2px 9px;font-size:12px;border-radius:25px;letter-spacing:.02em}
+.bonusSkip{display:flex;align-items:center;gap:7px;background:#ffefb5;border-radius:14px;color:#653403;padding:8px}
+.bonusSkip .toyArt{width:40px;height:40px}
+.bonusSkip b{font-size:clamp(14px,4vw,17px)}
+.bonusLearn{font-size:14px;padding:1px 5px}
+.bonusLearn summary{color:#504184;cursor:pointer}
+.bonusStage{border-radius:17px;padding:10px;gap:9px;min-height:clamp(138px,24dvh,222px);border:2px solid white;box-shadow:0 2px 4px #5833002e}
+.bonusStage>b{font-size:clamp(14px,4.4vw,19px);text-shadow:0 2px 3px #290a37;text-align:center;line-height:1.35}
+.bonusStage .toyArt,.bonusStage>.bonusDie,.tossDie .bonusDie{width:auto;height:clamp(90px,16.6dvh,159px);max-width:100%;filter:drop-shadow(0 3px 3px #21104a80)}
+.bonusStage.t-dice{min-height:126px}
+.bonusStage>.bonusDie,.tossDie .bonusDie{height:clamp(60px,10dvh,90px);rotate:-9deg;margin:6px}
+.bonusTip{text-align:center}
+.bonusBack{min-height:38px;color:#523b8e;text-decoration:underline;text-underline-offset:4px}
+.oddsTable,.bonusBills{display:grid;background:#fff;border:1px solid #dfd1b6;padding:4px 12px;border-radius:15px;font-size:clamp(14px,3.6vw,17px)}
+.oddsTable>div{display:grid;grid-template-columns:1.65fr 1fr 1fr;align-items:center;min-height:36px;gap:4px}
+.oddsTable>div+div{border-top:1px dashed #dedde0}
+.oddsTable span{display:flex;align-items:center;gap:4px;letter-spacing:-.04em}
+.oddsTable small{font-size:1em;text-align:center;color:#633792}
+.oddsTable b{text-align:right;white-space:nowrap}
+.orbMark{width:1.13em;aspect-ratio:1;box-shadow:inset 0 0 0 1px #25194846,inset -2px -2px 2px #25194826;background:linear-gradient(white 0 24%,#ffffff00 24% 53%,#f5faff 53%),var(--orb);border-radius:50%;rotate:-25deg}
+.orb0{--orb:#1ac5e7}.orb1{--orb:#a020f9}.orb2{--orb:#ffbd16}.orb3{--orb:linear-gradient(90deg,#f73176,#fa0,#ee3,#3d8,#39e,#b0e)}
+.bonusBills{gap:6px;padding-block:10px}
+.diceOptions{display:grid;gap:6px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.diceOptions button{background:#e6f4fc;border:2px solid #bddde5;box-shadow:0 2px 0 #90b7c9;min-height:43px;border-radius:12px;display:grid;place-items:center;color:#07557a;font-weight:900}
+.diceOptions button:nth-child(-n+2){grid-column:span 3}
+.diceOptions button.on{color:#6b3400;background:#ffdf6e;border-color:#ffae00;box-shadow:0 2px #c27a14}
+.diceOptions .bonusDie{width:clamp(28px,9.2vw,38px);height:auto}
+.slotSet{position:relative;display:flex;gap:5px;padding:8px;max-width:100%;border-radius:20px;background:linear-gradient(#ffdf43,#ef7c0b);border:3px solid #fff9b1;box-shadow:0 4px 0 #ab3708,0 8px 15px #330d4ba8;margin:5px auto 8px;--size:min(18.8vw,11.5dvh,89px)}
+.slotSet>div{border:3px solid #5a2660;border-radius:10px;height:calc(var(--size) + 6px);overflow:hidden;background:linear-gradient(#ecd9c1,#fff 25% 75%,#ecd9c1)}
+.slotSet svg{width:var(--size);height:var(--size);padding:4px}
+.slotSet.reelGo>div>div{animation:toyStop var(--stop) cubic-bezier(.33,.12,.1,1) both}
+@keyframes toyStop{0%{transform:translateY(0)}100%{transform:translateY(calc(-12 * var(--size)))}}
+.chestSet{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;padding:0 2px}
+.chestBtn{flex:1;min-width:0;display:grid;place-items:center;gap:4px;border:2px solid #ffffff61;background:#38112045;border-radius:14px;line-height:1.25;padding:7px 0}
+.chestBtn .toyArt{width:95%;height:auto;max-width:110px}
+.chestBtn b{background:#af1844;border:1px solid #fff8;border-radius:16px;min-width:68%;padding:3px;font-size:clamp(12px,3.4vw,16px);white-space:nowrap}
+.chestBtn:nth-child(2) b{background:#1454bc}.chestBtn:nth-child(3) b{background:#027556}
+.chosenBox{border-color:#ffec84;background:#ffef9144;box-shadow:0 0 12px #ffe25e}
+.flipChoice{display:grid;text-align:center;gap:12px;font-size:15px}
+.flipChoice .soft{background:#592c89;color:white;font-size:17px;line-height:1.25}
+.flipChoice .soft small{font-size:clamp(12px,3.6vw,14px);white-space:nowrap;color:#ffeba9}
+.bonusStage.resultStage,.bonusStage.showing{min-height:clamp(205px,35dvh,294px)}
+.resultMoney{font-variant-numeric:tabular-nums;font-weight:1000;font-size:clamp(28px,8.3vw,42px);color:#fff296;text-shadow:0 3px #76272d,0 4px 6px #38004666;line-height:1.12;letter-spacing:-.03em}
+.resultMoney.minus,.resultMoney.even{color:#fff}
+.coinTail{height:clamp(90px,16.6dvh,159px);aspect-ratio:1;display:grid;place-items:center;border:7px solid #ffd947;box-shadow:0 4px 0 #af570b,inset 0 0 0 5px #ffe682;background:linear-gradient(#ffec72,#ffae16);font-size:32px;font-weight:950;border-radius:100%;color:#94400e}
+.cupOpen{display:flex;align-items:center;position:relative;gap:7px;border-radius:16px;background:linear-gradient(128deg,#291974,#7739a0 74%,#cf2469);border:2px solid #ffe985;box-shadow:0 3px #9b520c;padding:10px;text-align:left;overflow:hidden;color:#fff}
+.cupOpen>div{position:relative;width:28%;align-self:stretch;min-height:68px;flex:none}
+.cupOpen .prizeCar{width:75%;position:absolute;left:0;bottom:0;transform:scaleX(-1);filter:drop-shadow(0 2px 2px #0008);max-height:75%;object-fit:contain}
+.cupOpen .prizeCar:first-child{top:0;right:0;left:auto}
+.cupOpen span{display:grid;gap:2px;font-size:clamp(16px,4.2vw,20px);font-weight:950}
+.cupOpen b,.cupOpen small{font-size:clamp(12px,3.2vw,15px);letter-spacing:-.03em}
+.cupOpen b{color:#ffeb87}.cupOpen strong{margin-left:auto;font-size:30px}
+@media(max-height:690px){
+ dialog[data-view^="bonus"] .body{gap:8px;padding:10px}
+ .bonusGrid{gap:8px}.bonusTile{padding-bottom:5px}
+ .bonusSkip{padding:6px}.bonusSkip .toyArt{width:30px;height:30px}
+ .bonusStage.t-dice{min-height:90px;padding:6px;gap:5px}
+ .bonusStage.t-dice>.bonusDie{height:43px;margin:0}
+ .oddsTable>div{min-height:30px}
+ .bonusStage.resultStage{min-height:158px}
+}
+@media(max-width:355px){.oddsTable{font-size:13px;padding-inline:7px}.oddsTable>div{grid-template-columns:1.7fr 1fr 1fr}.bonusSkip .toyArt{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ .showing .shakeToy{animation:toyShake .19s 5 alternate both}
+ .showing .dropOrb{position:absolute;top:15%;animation:toyDrop 1.55s both}
+ .showing .dropOrb .toyArt{height:clamp(80px,14dvh,148px)}
+ .showing .coinToss{animation:toyFlip 1.15s both}
+ .showing .chosenBox .toyArt{animation:toyShake .16s 5 alternate}
+ .showing .tossDie{animation:toyToss 1.16s cubic-bezier(.24,.58,.56,1) both}
+ .justWon .resultMoney{animation:toyPrize .48s both}
+ .resultStage.justWon .orbTop{transform-box:fill-box;transform-origin:center;animation:toyPop .6s ease-out both}
+ .winBits{position:absolute;width:7px;height:13px;top:-18px;background:hsl(var(--tone) 90% 72%);pointer-events:none;animation:toyBits 1.4s var(--wait) ease-in both}
+}
+@keyframes toyShake{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes toyDrop{0%,51%{opacity:0;transform:translateY(47%) scale(.12)}55%{opacity:1}80%{transform:translateY(-10%) rotate(20deg) scale(1.16)}100%{transform:translateY(0) rotate(-6deg) scale(1)}}
+@keyframes toyFlip{0%{transform:rotateX(90deg) translateY(35%)}40%{transform:translateY(-12%) rotateX(970deg)}100%{transform:rotateX(1800deg)}}
+@keyframes toyToss{0%{transform:translate(-120%,85%) rotate(-600deg)}55%{transform:translate(20%,-45%) rotate(-130deg)}80%{transform:translate(10%,10%) rotate(-20deg)}100%{transform:translate(0) rotate(0)}}
+@keyframes toyPrize{0%{scale:.65;opacity:.15}65%{scale:1.08}100%{scale:1;opacity:1}}
+@keyframes toyBits{to{transform:translateY(350px) rotate(570deg)}}
+@keyframes toyPop{0%{transform:none}62%{transform:translate(9%,-26%) rotate(14deg)}100%{transform:translate(8%,-13%) rotate(11deg)}}
